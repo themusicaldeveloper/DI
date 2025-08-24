@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kids Data Interpretation (DI) – Charts & Questions</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{
+      --bg:#f7fafc; --fg:#1a202c; --card:#ffffff; --muted:#4a5568; --accent:#2563eb; --ok:#16a34a; --bad:#dc2626;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+    .app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+    aside{background:#0f172a;color:#e2e8f0;padding:20px;}
+    aside h1{font-size:20px;margin:0 0 12px 0}
+    .brand{font-weight:700;letter-spacing:.2px}
+    .tag{display:inline-block;background:#1e293b;color:#cbd5e1;padding:4px 8px;border-radius:8px;font-size:12px;margin:8px 0 14px}
+    nav a{display:block;color:#e2e8f0;text-decoration:none;padding:10px 12px;border-radius:10px;margin:6px 0}
+    nav a:hover, nav a.active{background:#1f2a44}
+    main{padding:28px;}
+    .card{background:var(--card);border-radius:16px;box-shadow:0 6px 20px rgba(2,8,23,.06);padding:18px;margin-bottom:20px}
+    .row{display:grid;gap:18px;grid-template-columns:1.2fr .8fr}
+    .row .card{height:100%}
+    .q{margin:12px 0;padding:10px;border:1px solid #e5e7eb;border-radius:10px;background:#fafafa}
+    .q label{display:block;font-weight:600;margin-bottom:6px}
+    .q input, .q select{width:100%;padding:10px;border-radius:8px;border:1px solid #d1d5db}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:600}
+    .primary{background:var(--accent);color:#fff}
+    .ghost{background:#e5e7eb}
+    .success{color:var(--ok);font-weight:700}
+    .error{color:var(--bad);font-weight:700}
+    .muted{color:var(--muted);font-size:14px}
+    .hidden{display:none}
+    footer{font-size:12px;color:#64748b;margin-top:26px}
+    .pill{display:inline-block;border:1px dashed #cbd5e1;border-radius:999px;padding:6px 10px;font-size:12px;margin:4px 6px 0 0}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <h1 class="brand">📊 Kids DI Practice</h1>
+      <div class="tag">HTML + JavaScript</div>
+      <nav id="nav">
+        <a href="#home" class="active" onclick="show('home')">🏠 Home</a>
+        <a href="#bar1" onclick="show('bar1')">📈 Bar Graph – Snacks</a>
+        <a href="#pie1" onclick="show('pie1')">🥧 Pie Chart – Pets</a>
+        <a href="#bar2" onclick="show('bar2')">🌧️ Bar Graph – Rainy Days</a>
+      </nav>
+      <hr style="border-color:#24324a;margin:16px 0" />
+      <div class="muted">Tips</div>
+      <div class="pill">Read the title</div>
+      <div class="pill">Check the scale</div>
+      <div class="pill">Compare heights</div>
+      <div class="pill">Add carefully</div>
+    </aside>
+
+    <main>
+      <!-- Home -->
+      <section id="home" class="section">
+        <div class="card">
+          <h2>Welcome! 👋</h2>
+          <p>Explore the examples in the left menu. Each activity shows a chart, followed by friendly questions. Type your answers and click <b>Check Answers</b>. Then use <b>Show Answers</b> to reveal the official solutions.</p>
+        </div>
+        <div class="row">
+          <div class="card">
+            <h3>How to Use</h3>
+            <ol>
+              <li>Pick an example from the left.</li>
+              <li>Study the chart carefully (title, labels, numbers).</li>
+              <li>Answer the questions. Use numbers or words as asked.</li>
+              <li>Press <em>Check Answers</em> for instant feedback.</li>
+              <li>Use <em>Reset</em> to try again.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>What you'll practice</h3>
+            <ul>
+              <li>Reading bar and pie charts</li>
+              <li>Comparing quantities</li>
+              <li>Finding totals and differences</li>
+              <li>Simple fractions & percentages</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bar Graph – Snacks -->
+      <section id="bar1" class="section hidden">
+        <div class="card">
+          <h2>📈 Bar Graph – Favorite Snacks</h2>
+          <p class="muted">A class survey asked: "Which snack do you like most?" Bars show how many students picked each snack.</p>
+          <canvas id="barChart1" height="120"></canvas>
+        </div>
+        <div class="card">
+          <h3>Questions</h3>
+          <div class="q">
+            <label>1) Which snack is the most popular?</label>
+            <input data-key="bar1-q1" placeholder="Type the snack name" />
+          </div>
+          <div class="q">
+            <label>2) How many more students chose <b>Fruits</b> than <b>Cookies</b>?</label>
+            <input data-key="bar1-q2" type="number" placeholder="Enter a number" />
+          </div>
+          <div class="q">
+            <label>3) What is the total number of votes?</label>
+            <input data-key="bar1-q3" type="number" placeholder="Enter a number" />
+          </div>
+          <div class="q">
+            <label>4) If 2 more students choose <b>Sandwiches</b>, what will its new value be?</label>
+            <input data-key="bar1-q4" type="number" placeholder="Enter a number" />
+          </div>
+          <div class="actions">
+            <button class="primary" onclick="checkAnswers('bar1')">Check Answers</button>
+            <button class="ghost" onclick="revealAnswers('bar1')">Show Answers</button>
+            <button class="ghost" onclick="resetSection('bar1')">Reset</button>
+          </div>
+          <div id="bar1-result" class="muted" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- Pie Chart – Pets -->
+      <section id="pie1" class="section hidden">
+        <div class="card">
+          <h2>🥧 Pie Chart – Pets at Home</h2>
+          <p class="muted">Students reported which pet they have at home. "None" means they don’t have a pet.</p>
+          <canvas id="pieChart1" height="120"></canvas>
+        </div>
+        <div class="card">
+          <h3>Questions</h3>
+          <div class="q">
+            <label>1) Which pet type is the largest slice?</label>
+            <input data-key="pie1-q1" placeholder="Type the pet or 'None'" />
+          </div>
+          <div class="q">
+            <label>2) What fraction of students have <b>Dogs</b>? (Simplify if you can)</label>
+            <input data-key="pie1-q2" placeholder="e.g., 1/2 or 5/10" />
+          </div>
+          <div class="q">
+            <label>3) How many students have <b>any</b> pet (not 'None')?</label>
+            <input data-key="pie1-q3" type="number" placeholder="Enter a number" />
+          </div>
+          <div class="q">
+            <label>4) What percentage of students have <b>Cats</b>? (nearest whole %)</label>
+            <input data-key="pie1-q4" type="number" placeholder="Enter a number" />
+          </div>
+          <div class="actions">
+            <button class="primary" onclick="checkAnswers('pie1')">Check Answers</button>
+            <button class="ghost" onclick="revealAnswers('pie1')">Show Answers</button>
+            <button class="ghost" onclick="resetSection('pie1')">Reset</button>
+          </div>
+          <div id="pie1-result" class="muted" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- Bar Graph – Rainy Days -->
+      <section id="bar2" class="section hidden">
+        <div class="card">
+          <h2>🌧️ Bar Graph – Rainy Days in a Week</h2>
+          <p class="muted">The chart shows how many rainy days were recorded in three different cities during one week.</p>
+          <canvas id="barChart2" height="120"></canvas>
+        </div>
+        <div class="card">
+          <h3>Questions</h3>
+          <div class="q">
+            <label>1) Which city had the <b>fewest</b> rainy days?</label>
+            <input data-key="bar2-q1" placeholder="Type the city" />
+          </div>
+          <div class="q">
+            <label>2) What is the <b>difference</b> between the rainiest and least rainy city?</label>
+            <input data-key="bar2-q2" type="number" placeholder="Enter a number" />
+          </div>
+          <div class="q">
+            <label>3) If City B had 2 extra rainy days next week, what would its total be?</label>
+            <input data-key="bar2-q3" type="number" placeholder="Enter a number" />
+          </div>
+          <div class="q">
+            <label>4) What is the <b>average</b> number of rainy days across all three cities? (nearest whole number)</label>
+            <input data-key="bar2-q4" type="number" placeholder="Enter a number" />
+          </div>
+          <div class="actions">
+            <button class="primary" onclick="checkAnswers('bar2')">Check Answers</button>
+            <button class="ghost" onclick="revealAnswers('bar2')">Show Answers</button>
+            <button class="ghost" onclick="resetSection('bar2')">Reset</button>
+          </div>
+          <div id="bar2-result" class="muted" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <footer>Made for kids ☺ – feel free to duplicate this page and create your own datasets & questions!</footer>
+    </main>
+  </div>
+
+  <script>
+    // Simple router for showing sections
+    function show(id){
+      document.querySelectorAll('.section').forEach(s=>s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      document.querySelectorAll('#nav a').forEach(a=>a.classList.remove('active'));
+      const link = document.querySelector(`#nav a[href="#${id}"]`);
+      if(link) link.classList.add('active');
+      // Lazy init charts if needed
+      if(!window.__chartsInit){ window.__chartsInit = {}; }
+      if(id==='bar1' && !__chartsInit.bar1){ initBar1(); __chartsInit.bar1=true; }
+      if(id==='pie1' && !__chartsInit.pie1){ initPie1(); __chartsInit.pie1=true; }
+      if(id==='bar2' && !__chartsInit.bar2){ initBar2(); __chartsInit.bar2=true; }
+    }
+
+    // =========== DATASETS ==========
+    const dataSets = {
+      bar1:{
+        labels:["Chips","Fruits","Cookies","Sandwiches"],
+        values:[8,12,5,7],
+        // Answers
+        answers:{
+          q1:"Fruits",
+          q2:12-5, // 7
+          q3:8+12+5+7, // 32
+          q4:7+2 // 9
+        }
+      },
+      pie1:{
+        labels:["Dogs","Cats","Fish","Birds","None"],
+        values:[6,4,3,2,5], // total 20
+        answers:{
+          q1:"Dogs",
+          // fraction for dogs = 6/20 = 3/10
+          q2Variants:["3/10","6/20","0.3","30%"],
+          q3:6+4+3+2, // 15
+          // cats percent = 4/20 = 20%
+          q4:20
+        }
+      },
+      bar2:{
+        labels:["City A","City B","City C"],
+        values:[3,6,2],
+        answers:{
+          q1:"City C",
+          q2:6-2, // 4
+          q3:6+2, // 8
+          q4:Math.round((3+6+2)/3) // 4
+        }
+      }
+    };
+
+    // =========== CHARTS ==========
+    function initBar1(){
+      const ctx=document.getElementById('barChart1');
+      new Chart(ctx,{type:'bar',data:{labels:dataSets.bar1.labels,datasets:[{label:'Number of Students',data:dataSets.bar1.values}]} ,options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
+    }
+
+    function initPie1(){
+      const ctx=document.getElementById('pieChart1');
+      new Chart(ctx,{type:'pie',data:{labels:dataSets.pie1.labels,datasets:[{data:dataSets.pie1.values}]},options:{plugins:{legend:{position:'bottom'}}}});
+    }
+
+    function initBar2(){
+      const ctx=document.getElementById('barChart2');
+      new Chart(ctx,{type:'bar',data:{labels:dataSets.bar2.labels,datasets:[{label:'Rainy Days',data:dataSets.bar2.values}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
+    }
+
+    // =========== ANSWER CHECKING UTIL ==========
+    const normalize = s => (s||'').toString().trim().toLowerCase().replace(/\s+/g,' ');
+
+    function checkAnswers(section){
+      let correct=0, total=0;
+      const res = document.getElementById(section+"-result");
+      res.innerHTML='';
+
+      const fields = document.querySelectorAll(`#${section} [data-key]`);
+      fields.forEach(el=>{
+        const key = el.getAttribute('data-key');
+        const short = key.split('-')[1]; // q1,q2,.. with postfix
+        const ds = dataSets[section];
+        const ans = ds.answers[short];
+        const user = el.value;
+        total++;
+        let ok=false;
+        if(Array.isArray(ans)){
+          ok = ans.map(a=>normalize(a)).includes(normalize(user));
+        }else if(typeof ans === 'number'){
+          ok = Number(user) === ans;
+        }else{
+          ok = normalize(user) === normalize(ans);
+        }
+        const msg = document.createElement('div');
+        msg.className = ok? 'success' : 'error';
+        msg.textContent = `${key.split('-')[1].toUpperCase()}: ${ok? 'Correct ✅' : 'Try again ✖'}`;
+        res.appendChild(msg);
+        if(ok) correct++;
+      });
+      const summary = document.createElement('div');
+      summary.className='muted';
+      summary.style.marginTop='8px';
+      summary.textContent = `Score: ${correct}/${total}`;
+      res.appendChild(summary);
+    }
+
+    function revealAnswers(section){
+      const ds = dataSets[section];
+      const res = document.getElementById(section+"-result");
+      const lines = [];
+      if(section==='bar1'){
+        lines.push('Q1: Fruits');
+        lines.push('Q2: 7');
+        lines.push('Q3: 32');
+        lines.push('Q4: 9');
+      }
+      if(section==='pie1'){
+        lines.push('Q1: Dogs');
+        lines.push('Q2: 3/10 (same as 6/20 or 30%)');
+        lines.push('Q3: 15');
+        lines.push('Q4: 20%');
+      }
+      if(section==='bar2'){
+        lines.push('Q1: City C');
+        lines.push('Q2: 4');
+        lines.push('Q3: 8');
+        lines.push('Q4: 4 (nearest whole number)');
+      }
+      const pre = document.createElement('pre');
+      pre.textContent = lines.join('\n');
+      pre.style.background='#f1f5f9';
+      pre.style.padding='12px';
+      pre.style.borderRadius='10px';
+      res.appendChild(pre);
+    }
+
+    function resetSection(section){
+      document.querySelectorAll(`#${section} [data-key]`).forEach(el=>el.value='');
+      const res = document.getElementById(section+"-result");
+      res.innerHTML='';
+    }
+
+    // Boot
+    document.addEventListener('DOMContentLoaded',()=>{
+      show('home');
+    });
+  </script>
+</body>
+</html>
